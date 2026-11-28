@@ -14,4 +14,4 @@ The `art` PV (TrueNAS SMB share) is declared in `core/volume.yaml` next to its c
 ## Network
 
 - vigo-core: the TV only accepts WebSocket connections from its own subnet. The gateway masquerades lab traffic to it.
-- vigo-home: `hostNetwork` for HomeKit mDNS. Its two replicas never share a node (they bind the same host ports); other HomeKit bridges such as homebridge and scrypted can share a node with it.
+- vigo-home: a single-replica StatefulSet with a second interface `net1` on `lab` (Multus `kube-system/lab`, static 10.106.255.103) for HomeKit mDNS and HAP, instead of `hostNetwork`. `VIGO_HAP_BIND=net1` keeps HAP off the cluster interface. One replica only: the static IP can't be shared, and the StatefulSet replaces the pod in place.

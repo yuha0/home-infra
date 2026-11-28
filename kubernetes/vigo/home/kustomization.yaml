@@ -6,6 +6,6 @@ labels:
     app.kubernetes.io/name: vigo-home
 resources:
 - certificate.yaml
-- deployment.yaml
+- statefulset.yaml
 - service.yaml
 - servicemonitor.yaml

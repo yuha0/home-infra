@@ -1,32 +1,16 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: vigo-home
 spec:
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 2
-  # hostNetwork with fixed ports: a surge pod would need a node without a replica, so
-  # replace in place instead.
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 0
-      maxUnavailable: 1
+  serviceName: vigo-home-metrics
   template:
+    metadata:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: '[{"name":"lab","namespace":"kube-system","ips":["10.106.255.103/16"],"mac":"02:00:0a:6a:ff:67"}]'
     spec:
-      # Replicas bind the same host ports, so never two on one node. Other mDNS/HAP
-      # advertisers (homebridge, scrypted) can share a node: each uses its own HAP
-      # port and mDNS sockets are shared.
-      affinity:
-        podAntiAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-          - labelSelector:
-              matchLabels:
-                app.kubernetes.io/name: vigo-home
-            topologyKey: kubernetes.io/hostname
-      # HAP is advertised over link-local mDNS.
-      hostNetwork: true
-      dnsPolicy: ClusterFirstWithHostNet
       automountServiceAccountToken: false
       terminationGracePeriodSeconds: 15
       securityContext:
@@ -52,7 +36,6 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
-        # With hostNetwork this is the node address; vigo-core calls HomeService there.
         - name: POD_IP
           valueFrom:
             fieldRef:
@@ -61,14 +44,13 @@ spec:
           value: /etc/vigo/pki
         - name: VIGO_CORE_URL
           value: https://vigo-core.vigo.svc:8443
-        # hostNetwork: kubespray's nginx-proxy already listens on :8081 on every worker node.
-        - name: VIGO_LISTEN
-          value: ":18081"
+        - name: VIGO_HAP_BIND
+          value: net1
         - name: TZ
           value: America/Los_Angeles
         ports:
         - name: https
-          containerPort: 18081
+          containerPort: 8081
         - name: metrics
           containerPort: 9090
         - name: hap-tv
