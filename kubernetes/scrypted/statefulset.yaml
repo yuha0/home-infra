@@ -20,7 +20,7 @@ spec:
   template:
     metadata:
       annotations:
-        k8s.v1.cni.cncf.io/networks: '[{"name":"lab","namespace":"kube-system","ips":["10.106.0.10/16"],"mac":"02:00:0a:6a:00:0a"}]'
+        k8s.v1.cni.cncf.io/networks: '[{"name":"lab","namespace":"kube-system","ips":["10.106.255.101/16"],"mac":"02:00:0a:6a:ff:65"}]'
     spec:
       nodeSelector:
         kubernetes.io/arch: amd64
