@@ -21,8 +21,10 @@ spec:
   replicas: 1
   serviceName: homebridge-http
   template:
+    metadata:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: '[{"name":"lab","namespace":"kube-system","ips":["10.106.255.102/16"],"mac":"02:00:0a:6a:ff:66"}]'
     spec:
-      hostNetwork: true
       volumes:
       - name: data
         persistentVolumeClaim:
@@ -41,12 +43,6 @@ spec:
           containerPort: 8581
         - name: webhook
           containerPort: 51828
-        - name: bonjour
-          containerPort: 5353
-          hostPort: 5353
-        - name: bridge
-          containerPort: 51272
-          hostPort: 51272
         volumeMounts:
         - name: data
           mountPath: /homebridge
