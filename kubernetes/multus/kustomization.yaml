@@ -1,6 +1,8 @@
 namespace: kube-system
 resources:
 - multus-daemonset.yml
+- nad-lab.yaml
+- nad-main.yaml
 patches:
 - patch: |-
     $patch: delete

@@ -1,0 +1,23 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: lab
+spec:
+  config: |-
+    {
+      "cniVersion": "1.0.0",
+      "name": "lab",
+      "plugins": [
+        {
+          "type": "macvlan",
+          "mode": "bridge",
+          "capabilities": {"ips": true, "mac": true},
+          "ipam": {
+            "type": "static",
+            "routes": [
+              {"dst": "10.96.0.0/12", "gw": "10.106.0.1"}
+            ]
+          }
+        }
+      ]
+    }

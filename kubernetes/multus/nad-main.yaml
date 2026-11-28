@@ -1,0 +1,28 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: main
+spec:
+  config: |-
+    {
+      "cniVersion": "1.0.0",
+      "name": "main",
+      "plugins": [
+        {
+          "type": "vlan",
+          "master": "eth0",
+          "vlanId": 2,
+          "capabilities": {"ips": true},
+          "ipam": {
+            "type": "static"
+          }
+        },
+        {
+          "type": "tuning",
+          "capabilities": {"mac": true},
+          "sysctl": {
+            "net.ipv6.conf.IFNAME.accept_ra_rt_info_max_plen": "64"
+          }
+        }
+      ]
+    }
