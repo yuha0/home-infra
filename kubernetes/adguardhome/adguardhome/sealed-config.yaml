@@ -140,7 +140,7 @@ spec:
           id: 2
         whitelist_filters: []
         user_rules:
-        - '/^[a-z0-9-]+\.yuha0\.com/$dnsrewrite=NOERROR;A;10.200.0.2'
+        - '/^[a-z0-9-]+\.yuha0\.com/$dnsrewrite=NOERROR;A;10.200.0.1'
         dhcp:
           enabled: false
           interface_name: ""
