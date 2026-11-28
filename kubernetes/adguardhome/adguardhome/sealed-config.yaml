@@ -60,7 +60,7 @@ spec:
           - 0.0.0.0
           port: 53
           anonymize_client_ip: false
-          ratelimit: 20
+          ratelimit: 0
           ratelimit_whitelist: []
           refuse_any: true
           upstream_dns:
