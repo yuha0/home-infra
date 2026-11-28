@@ -206,6 +206,7 @@ cilium_config_extra_vars:
   enable-host-port: "false"
   enable-external-ips: "true"
   enable-node-port: "true"
+  vlan-bpf-bypass: "0"
 
 # For adding and mounting extra volumes to the cilium operator
 # cilium_operator_extra_volumes: []
