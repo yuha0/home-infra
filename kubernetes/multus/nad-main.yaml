@@ -10,7 +10,7 @@ spec:
       "plugins": [
         {
           "type": "vlan",
-          "master": "eth0",
+          "master": "multus-uplink",
           "vlanId": 2,
           "capabilities": {"ips": true},
           "ipam": {

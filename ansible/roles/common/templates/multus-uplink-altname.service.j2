@@ -1,0 +1,13 @@
+[Unit]
+Description=Add altname {{ multus_uplink_altname }} to {{ ansible_default_ipv4.interface }}
+Requires=sys-subsystem-net-devices-{{ ansible_default_ipv4.interface }}.device
+After=sys-subsystem-net-devices-{{ ansible_default_ipv4.interface }}.device
+Before=kubelet.service containerd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'ip link show dev {{ multus_uplink_altname }} >/dev/null 2>&1 || ip link property add dev {{ ansible_default_ipv4.interface }} altname {{ multus_uplink_altname }}'
+
+[Install]
+WantedBy=multi-user.target

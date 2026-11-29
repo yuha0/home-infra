@@ -104,6 +104,26 @@
   tags:
   - inotify
 
+- name: Multus uplink altname unit
+  ansible.builtin.template:
+    src: multus-uplink-altname.service.j2
+    dest: /etc/systemd/system/multus-uplink-altname.service
+    owner: root
+    group: root
+    mode: '0644'
+  register: multus_uplink_unit
+  tags:
+  - multus
+
+- name: Multus uplink altname
+  ansible.builtin.systemd_service:
+    name: multus-uplink-altname
+    enabled: yes
+    state: "{{ 'restarted' if multus_uplink_unit is changed else 'started' }}"
+    daemon_reload: "{{ multus_uplink_unit is changed }}"
+  tags:
+  - multus
+
 - name: Ensure initiator names
   ansible.builtin.template:
     src: initiatorname.iscsi.j2
