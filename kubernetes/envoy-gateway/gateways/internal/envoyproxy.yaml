@@ -15,4 +15,4 @@ spec:
         labels:
           cilium-bgp-advertise: default
         annotations:
-          external-dns.kubernetes.io/hostname: "*.internal.yuha0.com"
+          external-dns.kubernetes.io/hostname: "*.yuha0.com"

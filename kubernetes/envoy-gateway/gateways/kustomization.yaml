@@ -1,3 +1,4 @@
 resources:
+- certificate.yaml
 - internal
 - external

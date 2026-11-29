@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - hubble.internal.yuha0.com
+  - hubble.yuha0.com
   rules:
   - matches:
     - path:

@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - homebridge.internal.yuha0.com
+  - homebridge.yuha0.com
   rules:
   - matches:
     - path:
@@ -32,7 +32,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - homebridge-webhook.internal.yuha0.com
+  - homebridge-webhook.yuha0.com
   rules:
   - matches:
     - path:

@@ -1,43 +1,19 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: recipes-internal
-spec:
-  parentRefs:
-  - group: gateway.networking.k8s.io
-    kind: Gateway
-    name: envoy-internal
-    namespace: envoy-gateway-system
-    sectionName: https
-  hostnames:
-  - recipes.internal.yuha0.com
-  rules:
-  - matches:
-    - path:
-        type: PathPrefix
-        value: /
-    backendRefs:
-    - name: recipes
-      port: 80
-    sessionPersistence:
-      type: Cookie
-      sessionName: tandoor-internal
-      absoluteTimeout: 1h
-      cookieConfig:
-        lifetimeType: Permanent
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
-metadata:
-  name: recipes-external
+  name: recipes
   annotations:
     external-dns.kubernetes.io/cloudflare-proxied: "true"
-    external-dns.kubernetes.io/target: "ddns.yuha0.com"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: envoy-external
+    namespace: envoy-gateway-system
+    sectionName: https
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-internal
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
@@ -52,7 +28,7 @@ spec:
       port: 80
     sessionPersistence:
       type: Cookie
-      sessionName: tandoor-external
+      sessionName: tandoor
       absoluteTimeout: 1h
       cookieConfig:
         lifetimeType: Permanent

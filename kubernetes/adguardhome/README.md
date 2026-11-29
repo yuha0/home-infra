@@ -30,7 +30,7 @@ Now whenever you change the configmap and do a `kubectl apply -k .`, All AdGuard
 A DNS query will hit one of the adguardhome replicas, randomly. This means if you want to temporarily pause ad-blocking, you need to pause it on every replica. In [./pauser](./pauser) there's a simple python script. It runs a webserver that replicates the request it receives and send to all known upstream adguardhome instances. For instance, you do:
 
 ```
-$ curl -X POST -u "username:password" -H "Content-Type:application/json" -d '{"enabled":false, "duration":60000}' "https://adguard-pauser.internal.yuha0.com/control/protection"
+$ curl -X POST -u "username:password" -H "Content-Type:application/json" -d '{"enabled":false, "duration":60000}' "https://adguard-pauser.yuha0.com/control/protection"
 OK
 ```
 

@@ -4,4 +4,3 @@ resources:
 - sealed-argocd-secret.yaml
 - generated.yaml
 - applications
-- httproute-internal.yaml

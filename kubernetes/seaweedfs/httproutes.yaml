@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - seaweedfs-admin.internal.yuha0.com
+  - seaweedfs-admin.yuha0.com
   rules:
   - matches:
     - path:
@@ -32,7 +32,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - seaweedfs-filer.internal.yuha0.com
+  - seaweedfs-filer.yuha0.com
   rules:
   - matches:
     - path:
@@ -54,7 +54,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - seaweedfs-s3.internal.yuha0.com
+  - seaweedfs-s3.yuha0.com
   rules:
   - matches:
     - path:

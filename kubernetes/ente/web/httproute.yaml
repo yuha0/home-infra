@@ -4,12 +4,16 @@ metadata:
   name: photos
   annotations:
     external-dns.kubernetes.io/cloudflare-proxied: "true"
-    external-dns.kubernetes.io/target: "ddns.yuha0.com"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: envoy-external
+    namespace: envoy-gateway-system
+    sectionName: https
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-internal
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
@@ -42,12 +46,16 @@ metadata:
   name: accounts
   annotations:
     external-dns.kubernetes.io/cloudflare-proxied: "true"
-    external-dns.kubernetes.io/target: "ddns.yuha0.com"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: envoy-external
+    namespace: envoy-gateway-system
+    sectionName: https
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-internal
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
@@ -80,12 +88,16 @@ metadata:
   name: albums
   annotations:
     external-dns.kubernetes.io/cloudflare-proxied: "true"
-    external-dns.kubernetes.io/target: "ddns.yuha0.com"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: envoy-external
+    namespace: envoy-gateway-system
+    sectionName: https
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-internal
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
@@ -118,12 +130,16 @@ metadata:
   name: memories
   annotations:
     external-dns.kubernetes.io/cloudflare-proxied: "true"
-    external-dns.kubernetes.io/target: "ddns.yuha0.com"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: envoy-external
+    namespace: envoy-gateway-system
+    sectionName: https
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-internal
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:

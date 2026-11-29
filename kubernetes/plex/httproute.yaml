@@ -11,7 +11,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - plex.internal.yuha0.com
+  - plex.yuha0.com
   rules:
   - matches:
     - path:

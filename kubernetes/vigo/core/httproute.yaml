@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - vigo.internal.yuha0.com
+  - vigo.yuha0.com
   rules:
   - matches:
     - path:

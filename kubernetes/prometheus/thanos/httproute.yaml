@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - thanos.internal.yuha0.com
+  - thanos.yuha0.com
   rules:
   - matches:
     - path:

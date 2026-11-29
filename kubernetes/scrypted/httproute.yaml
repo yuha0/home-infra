@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - scrypted.internal.yuha0.com
+  - scrypted.yuha0.com
   rules:
   - matches:
     - path:

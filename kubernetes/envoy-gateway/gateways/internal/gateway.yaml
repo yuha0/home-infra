@@ -9,7 +9,7 @@ spec:
   - name: https
     protocol: HTTPS
     port: 443
-    hostname: "*.internal.yuha0.com"
+    hostname: "*.yuha0.com"
     tls:
       mode: Terminate
       certificateRefs:

@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - invidious.internal.yuha0.com
+  - invidious.yuha0.com
   rules:
   - matches:
     - path:

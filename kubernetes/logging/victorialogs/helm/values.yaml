@@ -348,7 +348,7 @@ vlselect:
       sectionName: https
     # -- Array of hostnames
     hostnames:
-    - victorialogs.internal.yuha0.com
+    - victorialogs.yuha0.com
     # -- Extra rules to prepend to route. This is useful when working with annotation based services.
     extraRules: []
     # -- Filters for a default rule in HTTPRoute

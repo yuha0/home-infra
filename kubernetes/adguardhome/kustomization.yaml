@@ -17,14 +17,6 @@ patches:
 - target:
     group: apps
     kind: Deployment
-    name: adguardhome-external
-  patch: |-
-    - op: add
-      path: /spec/replicas
-      value: 2
-- target:
-    group: apps
-    kind: Deployment
     name: pauser
   patch: |-
     - op: add

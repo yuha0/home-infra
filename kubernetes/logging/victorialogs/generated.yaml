@@ -411,7 +411,7 @@ spec:
       namespace: envoy-gateway-system
       sectionName: https
   hostnames: 
-    - victorialogs.internal.yuha0.com
+    - victorialogs.yuha0.com
   rules:
     - backendRefs:
         - name: victorialogs-victoria-logs-cluster-vlselect

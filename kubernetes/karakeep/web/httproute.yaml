@@ -10,7 +10,7 @@ spec:
     namespace: envoy-gateway-system
     sectionName: https
   hostnames:
-  - karakeep.internal.yuha0.com
+  - karakeep.yuha0.com
   rules:
   - matches:
     - path:

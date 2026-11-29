@@ -2990,7 +2990,6 @@ server:
     # -- Additional HTTPRoute annotations
     annotations:
       external-dns.kubernetes.io/cloudflare-proxied: "true"
-      external-dns.kubernetes.io/target: ddns.yuha0.com
     # -- Gateway API parentRefs for the HTTPRoute
     ## Must reference an existing Gateway
     # @default -- `[]` (See [values.yaml])
@@ -2998,6 +2997,11 @@ server:
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: envoy-external
+      namespace: envoy-gateway-system
+      sectionName: https
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: envoy-internal
       namespace: envoy-gateway-system
       sectionName: https
       # - name: example-gateway
