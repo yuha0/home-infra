@@ -15,6 +15,13 @@ spec:
     - ports:
       - port: "53"
         protocol: UDP
+  - fromEntities:
+    - host
+    - remote-node
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
   - fromEndpoints:
     - matchLabels:
         app.kubernetes.io/name: tailscale
