@@ -28,7 +28,7 @@ images:
   newTag: v1.0.0
 - name: vector
   newName: docker.io/timberio/vector
-  newTag: 0.58.0-distroless-libc
+  newTag: 0.62.0-distroless-libc
 - name: python
   newName: gcr.io/distroless/python3-debian13
 - name: httpd
