@@ -1,0 +1,25 @@
+namespace: matter
+commonLabels:
+  app.kubernetes.io/name: matter
+resources:
+- namespace.yaml
+- volume.yaml
+- statefulset.yaml
+- servicemonitor.yaml
+- networkpolicies.yaml
+
+configMapGenerator:
+- name: vector
+  files:
+  - vector/matter.vrl
+  - vector/matter.yaml
+  - vector/self-metrics.yaml
+  - vector/vector.yaml
+
+images:
+- name: matterjs-server
+  newName: ghcr.io/matter-js/matterjs-server
+  newTag: 1.6.1
+- name: vector
+  newName: docker.io/timberio/vector
+  newTag: 0.62.0-distroless-libc

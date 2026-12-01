@@ -1,0 +1,12 @@
+data_dir: /vector-data-dir
+expire_metrics_secs: 3600
+
+sinks:
+  prometheus:
+    type: prometheus_exporter
+    inputs:
+    - matter_metrics
+    - vector_internal_metrics_filtered
+    address: 0.0.0.0:9598
+    flush_period_secs: 0
+    suppress_timestamp: true

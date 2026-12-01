@@ -1,0 +1,39 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: matter
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: matter
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        app.kubernetes.io/instance: k8s
+        app.kubernetes.io/name: prometheus
+        io.kubernetes.pod.namespace: monitoring
+    toPorts:
+    - ports:
+      - port: "9598"
+        protocol: TCP
+  egress:
+  - toEntities:
+    - host
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+      - port: "53"
+        protocol: TCP
+      rules:
+        dns:
+        - matchPattern: "*"
+  - toCIDRSet:
+    - cidr: 0.0.0.0/0
+      except:
+      - 10.0.0.0/8
+      - 100.64.0.0/15
+    toPorts:
+    - ports:
+      - port: "443"
+        protocol: TCP

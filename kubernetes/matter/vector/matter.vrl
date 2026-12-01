@@ -1,0 +1,91 @@
+nodes = []
+samples = []
+if .message_id == "listen" && is_array(.result) {
+  nodes = array!(.result)
+} else if .event == "node_added" || .event == "node_updated" {
+  nodes = [.data]
+} else if .event == "attribute_updated" {
+  d = array(.data) ?? []
+  if length(d) == 3 {
+    samples = push(samples, {"node_id": to_string(d[0]) ?? "", "path": d[1], "value": d[2]})
+  }
+}
+
+m = []
+for_each(nodes) -> |_i, n| {
+  node_id = to_string(n.node_id) ?? ""
+  if node_id != "" {
+    available = 0.0
+    if n.available == true {
+      available = 1.0
+    }
+    m = push(m, {"name": "matter_node_available", "kind": "absolute", "gauge": {"value": available}, "tags": {"node_id": node_id}})
+    attrs = object(n.attributes) ?? {}
+    m = push(m, {"name": "matter_node_info", "kind": "absolute", "gauge": {"value": 1.0}, "tags": {
+      "node_id": node_id,
+      "vendor_name": string(get(attrs, ["0/40/1"]) ?? "") ?? "",
+      "product_name": string(get(attrs, ["0/40/3"]) ?? "") ?? "",
+      "node_label": string(get(attrs, ["0/40/5"]) ?? "") ?? "",
+      "software_version": string(get(attrs, ["0/40/10"]) ?? "") ?? "",
+      "serial_number": string(get(attrs, ["0/40/15"]) ?? "") ?? "",
+    }})
+    for_each(attrs) -> |path, value| {
+      samples = push(samples, {"node_id": node_id, "path": path, "value": value})
+    }
+  }
+}
+
+for_each(samples) -> |_i, s| {
+  p = split(string(s.path) ?? "", "/")
+  if s.node_id != "" && length(p) == 3 && s.value != null {
+    key = join!([p[1], p[2]], "/")
+    raw = s.value
+    num = to_float(raw) ?? null
+    name = ""
+    value = 0.0
+    if is_float(num) {
+      x = float!(num)
+      if key == "1026/0" {
+        name = "matter_temperature_celsius"
+        value = x / 100
+      } else if key == "1029/0" {
+        name = "matter_relative_humidity_percent"
+        value = x / 100
+      } else if key == "1024/0" {
+        name = "matter_illuminance_lux"
+        if x > 0 {
+          value = pow!(10, (x - 1) / 10000)
+        }
+      } else if key == "1027/0" {
+        name = "matter_pressure_kilopascals"
+        value = x / 10
+      } else if key == "1028/0" {
+        name = "matter_flow_cubic_meters_per_hour"
+        value = x / 10
+      } else if key == "1030/0" {
+        name = "matter_occupancy"
+        value = to_float(mod(to_int(x), 2))
+      } else if key == "69/0" {
+        name = "matter_boolean_state"
+        value = x
+      } else if key == "47/11" {
+        name = "matter_battery_voltage_volts"
+        value = x / 1000
+      } else if key == "47/12" {
+        name = "matter_battery_remaining_percent"
+        value = x / 2
+      }
+    } else if key == "1030/0" && is_object(raw) {
+      name = "matter_occupancy"
+      occupied = get(raw, ["occupied"]) ?? false
+      if occupied == true {
+        value = 1.0
+      }
+    }
+    if name != "" {
+      m = push(m, {"name": name, "kind": "absolute", "gauge": {"value": value}, "tags": {"node_id": s.node_id, "endpoint": p[0]}})
+    }
+  }
+}
+
+. = m

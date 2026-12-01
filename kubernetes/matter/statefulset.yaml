@@ -1,0 +1,111 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: matter
+spec:
+  ports:
+  - name: metrics
+    port: 9598
+    targetPort: metrics
+
+---
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: matter
+spec:
+  replicas: 1
+  serviceName: matter
+  template:
+    metadata:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: '[{"name":"main","namespace":"kube-system","ips":["10.101.0.2/22"],"mac":"02:00:0a:65:00:02"}]'
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: data
+      - name: vector-config
+        configMap:
+          name: vector
+      - name: vector-data
+        emptyDir:
+          medium: Memory
+      containers:
+      - name: matter-server
+        image: matterjs-server
+        env:
+        - name: TZ
+          value: America/Los_Angeles
+        - name: PRIMARY_INTERFACE
+          value: net1
+        - name: LISTEN_ADDRESS
+          value: 127.0.0.1
+        - name: MATTER_LOG_FORMAT
+          value: plain
+        - name: DISABLE_OTA
+          value: "true"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          exec:
+            command:
+            - /usr/local/bin/healthcheck.sh
+          periodSeconds: 10
+          timeoutSeconds: 10
+          failureThreshold: 90
+        livenessProbe:
+          exec:
+            command:
+            - /usr/local/bin/healthcheck.sh
+          periodSeconds: 60
+          timeoutSeconds: 10
+          failureThreshold: 6
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+          limits:
+            memory: 512Mi
+      - name: vector
+        image: vector
+        args:
+        - --config-dir
+        - /etc/vector
+        ports:
+        - name: metrics
+          containerPort: 9598
+          protocol: TCP
+        volumeMounts:
+        - name: vector-config
+          mountPath: /etc/vector
+          readOnly: true
+        - name: vector-data
+          mountPath: /vector-data-dir
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            memory: 128Mi

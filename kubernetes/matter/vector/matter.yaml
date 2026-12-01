@@ -1,0 +1,25 @@
+sources:
+  matter_server:
+    type: websocket
+    uri: ws://127.0.0.1:5580/ws
+    initial_message: '{"message_id":"listen","command":"start_listening"}'
+    initial_message_timeout_secs: 30
+    decoding:
+      codec: json
+
+transforms:
+  matter_samples:
+    type: remap
+    inputs:
+    - matter_server
+    drop_on_abort: true
+    drop_on_error: true
+    reroute_dropped: false
+    file: /etc/vector/matter.vrl
+
+  matter_metrics:
+    type: log_to_metric
+    inputs:
+    - matter_samples
+    all_metrics: true
+    metrics: []
