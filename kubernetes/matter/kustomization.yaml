@@ -7,6 +7,9 @@ resources:
 - statefulset.yaml
 - servicemonitor.yaml
 - networkpolicies.yaml
+- httproute.yaml
+- sealed-oidc.yaml
+- securitypolicy.yaml
 
 configMapGenerator:
 - name: vector

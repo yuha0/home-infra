@@ -4,6 +4,9 @@ metadata:
   name: matter
 spec:
   ports:
+  - name: http
+    port: 5580
+    targetPort: http
   - name: metrics
     port: 9598
     targetPort: metrics
@@ -47,12 +50,20 @@ spec:
           value: America/Los_Angeles
         - name: PRIMARY_INTERFACE
           value: net1
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
         - name: LISTEN_ADDRESS
-          value: 127.0.0.1
+          value: 127.0.0.1,$(POD_IP)
         - name: MATTER_LOG_FORMAT
           value: plain
         - name: DISABLE_OTA
           value: "true"
+        ports:
+        - name: http
+          containerPort: 5580
+          protocol: TCP
         volumeMounts:
         - name: data
           mountPath: /data
