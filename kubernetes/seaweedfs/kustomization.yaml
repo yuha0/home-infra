@@ -13,4 +13,6 @@ resources:
 - worker-data.yaml
 - generated.yaml
 - httproutes.yaml
+- sealed-oidc.yaml
+- securitypolicy.yaml
 - httproute-ente-s3.yaml

@@ -9,6 +9,10 @@ spec:
   namespaceResourceWhitelist:
   - group: 'gateway.networking.k8s.io'
     kind: HTTPRoute
+  - group: gateway.envoyproxy.io
+    kind: SecurityPolicy
+  - group: bitnami.com
+    kind: SealedSecret
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application

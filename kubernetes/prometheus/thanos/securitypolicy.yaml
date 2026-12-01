@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: thanos-query-oidc
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: thanos-query
+  oidc:
+    provider:
+      issuer: https://oidc.yuha0.com
+    clientIDRef:
+      name: oidc-pocket-id
+    clientSecret:
+      name: oidc-pocket-id
+    logoutPath: /oauth2/logout
