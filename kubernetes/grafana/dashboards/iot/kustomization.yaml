@@ -1,0 +1,16 @@
+namePrefix: dashboard-iot-
+commonAnnotations:
+  grafana-provisioning-directory: iot
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+- files:
+  - environment-overview.json
+  name: environment-overview
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+- includeSelectors: true
+  pairs:
+    grafana-provisioning: dashboard

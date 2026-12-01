@@ -6,6 +6,7 @@ resources:
 - adguardhome
 - envoy-gateway
 - hardware
+- iot
 - kubernetes
 - postgres
 - truenas
