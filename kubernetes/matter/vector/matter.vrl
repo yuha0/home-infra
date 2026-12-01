@@ -1,17 +1,49 @@
+info_attrs = {"1": "vendor_name", "3": "product_name", "5": "node_label", "10": "software_version", "15": "serial_number"}
+specs = {
+  "1026/0": ["matter_temperature_celsius", 100],
+  "513/0": ["matter_temperature_celsius", 100],
+  "1029/0": ["matter_relative_humidity_percent", 100],
+  "1024/0": ["matter_illuminance_lux", 1],
+  "1027/0": ["matter_pressure_kilopascals", 10],
+  "1028/0": ["matter_flow_cubic_meters_per_hour", 10],
+  "1030/0": ["matter_occupancy", 1],
+  "69/0": ["matter_boolean_state", 1],
+  "47/11": ["matter_battery_voltage_volts", 1000],
+  "47/12": ["matter_battery_remaining_percent", 2],
+}
+
+m = []
 nodes = []
 samples = []
 if .message_id == "listen" && is_array(.result) {
   nodes = array!(.result)
 } else if .event == "node_added" || .event == "node_updated" {
   nodes = [.data]
+} else if .event == "node_removed" {
+  node_id = to_string(.data) ?? ""
+  if node_id != "" {
+    m = push(m, {"name": "matter_node_info", "removed": true, "tags": {"node_id": node_id}})
+  }
 } else if .event == "attribute_updated" {
   d = array(.data) ?? []
   if length(d) == 3 {
-    samples = push(samples, {"node_id": to_string(d[0]) ?? "", "path": d[1], "value": d[2]})
+    node_id = to_string(d[0]) ?? ""
+    p = split(string(d[1]) ?? "", "/")
+    field = ""
+    if length(p) == 3 && p[0] == "0" && p[1] == "40" {
+      field = string(get(info_attrs, [p[2]]) ?? "") ?? ""
+    }
+    if node_id != "" && field != "" {
+      rec = get_enrichment_table_record("matter_state", {"key": "matter_node_info|" + node_id + "|"}) ?? {}
+      tags = object(get(rec, ["value", "tags"]) ?? {}) ?? {}
+      tags.node_id = node_id
+      tags = set!(tags, [field], string(d[2]) ?? "")
+      m = push(m, {"name": "matter_node_info", "kind": "absolute", "gauge": {"value": 1.0}, "tags": tags})
+    }
+    samples = push(samples, {"node_id": node_id, "path": d[1], "value": d[2]})
   }
 }
 
-m = []
 for_each(nodes) -> |_i, n| {
   node_id = to_string(n.node_id) ?? ""
   if node_id != "" {
@@ -37,53 +69,43 @@ for_each(nodes) -> |_i, n| {
 
 for_each(samples) -> |_i, s| {
   p = split(string(s.path) ?? "", "/")
-  if s.node_id != "" && length(p) == 3 && s.value != null {
+  if s.node_id != "" && length(p) == 3 {
     key = join!([p[1], p[2]], "/")
-    raw = s.value
-    num = to_float(raw) ?? null
-    name = ""
-    value = 0.0
-    if is_float(num) {
-      x = float!(num)
-      if key == "1026/0" {
-        name = "matter_temperature_celsius"
-        value = x / 100
-      } else if key == "1029/0" {
-        name = "matter_relative_humidity_percent"
-        value = x / 100
-      } else if key == "1024/0" {
-        name = "matter_illuminance_lux"
-        if x > 0 {
-          value = pow!(10, (x - 1) / 10000)
+    spec = array(get(specs, [key]) ?? []) ?? []
+    if length(spec) == 2 {
+      name = string(spec[0]) ?? ""
+      div = to_float(spec[1]) ?? 1.0
+      tags = {"node_id": s.node_id, "endpoint": p[0]}
+      raw = s.value
+      num = null
+      if raw != null {
+        num = to_float(raw) ?? null
+      }
+      value = null
+      if is_float(num) {
+        x = float!(num)
+        if key == "1024/0" {
+          value = 0.0
+          if x > 0 {
+            value = pow!(10, (x - 1) / 10000)
+          }
+        } else if key == "1030/0" {
+          value = to_float(mod(to_int(x), 2))
+        } else {
+          value, _err = x / div
         }
-      } else if key == "1027/0" {
-        name = "matter_pressure_kilopascals"
-        value = x / 10
-      } else if key == "1028/0" {
-        name = "matter_flow_cubic_meters_per_hour"
-        value = x / 10
-      } else if key == "1030/0" {
-        name = "matter_occupancy"
-        value = to_float(mod(to_int(x), 2))
-      } else if key == "69/0" {
-        name = "matter_boolean_state"
-        value = x
-      } else if key == "47/11" {
-        name = "matter_battery_voltage_volts"
-        value = x / 1000
-      } else if key == "47/12" {
-        name = "matter_battery_remaining_percent"
-        value = x / 2
+      } else if key == "1030/0" && is_object(raw) {
+        occupied = get(raw, ["occupied"]) ?? false
+        value = 0.0
+        if occupied == true {
+          value = 1.0
+        }
       }
-    } else if key == "1030/0" && is_object(raw) {
-      name = "matter_occupancy"
-      occupied = get(raw, ["occupied"]) ?? false
-      if occupied == true {
-        value = 1.0
+      if value != null {
+        m = push(m, {"name": name, "kind": "absolute", "gauge": {"value": value}, "tags": tags})
+      } else if raw == null {
+        m = push(m, {"name": name, "removed": true, "tags": tags})
       }
-    }
-    if name != "" {
-      m = push(m, {"name": name, "kind": "absolute", "gauge": {"value": value}, "tags": {"node_id": s.node_id, "endpoint": p[0]}})
     }
   }
 }

@@ -8,5 +8,5 @@ sinks:
     - matter_metrics
     - vector_internal_metrics_filtered
     address: 0.0.0.0:9598
-    flush_period_secs: 0
+    flush_period_secs: 90
     suppress_timestamp: true

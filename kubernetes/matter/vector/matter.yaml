@@ -1,3 +1,13 @@
+enrichment_tables:
+  matter_state:
+    type: memory
+    inputs:
+    - matter_state_writes
+    ttl: 31536000
+    source_config:
+      source_key: matter_state_export
+      export_interval: 30
+
 sources:
   matter_server:
     type: websocket
@@ -17,9 +27,42 @@ transforms:
     reroute_dropped: false
     file: /etc/vector/matter.vrl
 
+  matter_state_writes:
+    type: remap
+    inputs:
+    - matter_samples
+    drop_on_abort: true
+    drop_on_error: true
+    reroute_dropped: false
+    source: |
+      key = (string(.name) ?? "") + "|" + (string(.tags.node_id) ?? "") + "|" + (string(.tags.endpoint) ?? "")
+      . = set!({}, [key], .)
+
+  matter_state_metrics:
+    type: remap
+    inputs:
+    - matter_state_export
+    drop_on_abort: true
+    drop_on_error: true
+    reroute_dropped: false
+    source: |
+      v = object!(.value)
+      removed = v.removed
+      if removed == true {
+        abort
+      }
+      if v.name != "matter_node_info" {
+        info = get_enrichment_table_record("matter_state", {"key": "matter_node_info|" + (string(v.tags.node_id) ?? "") + "|"}) ?? {}
+        node_removed = get(info, ["value", "removed"]) ?? false
+        if node_removed == true {
+          abort
+        }
+      }
+      . = v
+
   matter_metrics:
     type: log_to_metric
     inputs:
-    - matter_samples
+    - matter_state_metrics
     all_metrics: true
     metrics: []
