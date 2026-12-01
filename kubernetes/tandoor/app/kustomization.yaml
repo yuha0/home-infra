@@ -10,6 +10,7 @@ resources:
 - httproute.yaml
 - sealed-django-key.yaml
 - sealed-email.yaml
+- sealed-oidc.yaml
 - volumes.yaml
 configMapGenerator:
 - name: app-config
@@ -30,6 +31,7 @@ configMapGenerator:
   - POSTGRES_HOST=db-rw.tandoor.svc.cluster.local
   - POSTGRES_PORT="5432"
   - REMOTE_USER_AUTH="0"
+  - SOCIAL_PROVIDERS=allauth.socialaccount.providers.openid_connect
   - SQL_DEBUG="0"
   - STICKY_NAV_PREF_DEFAULT="1"
   - TZ=America/Los_Angeles

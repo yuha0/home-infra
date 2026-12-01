@@ -46,6 +46,8 @@ spec:
         envFrom:
         - secretRef:
             name: email
+        - secretRef:
+            name: oidc-pocket-id
         - configMapRef:
             name: app-config
         env:
