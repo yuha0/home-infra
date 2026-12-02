@@ -60,6 +60,8 @@ spec:
           value: plain
         - name: DISABLE_OTA
           value: "true"
+        - name: PRODUCTION_MODE
+          value: "true"
         ports:
         - name: http
           containerPort: 5580
