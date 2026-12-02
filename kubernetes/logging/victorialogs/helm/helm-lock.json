@@ -5,7 +5,7 @@
   },
   "chart": {
     "name": "victoria-logs-cluster",
-    "version": "0.2.12"
+    "version": "0.2.13"
   },
   "releaseName": "victorialogs",
   "valuesFile": "./values.yaml",
