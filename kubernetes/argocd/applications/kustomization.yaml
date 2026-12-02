@@ -71,6 +71,8 @@ patches:
     kind: Application
     metadata:
       name: ignored
+      annotations:
+        argocd.argoproj.io/manifest-generate-paths: .
     spec:
       source:
         repoURL: https://github.com/yuha0/home-infra.git
