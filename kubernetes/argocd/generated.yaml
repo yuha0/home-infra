@@ -35892,6 +35892,8 @@ spec:
         - --port=8080
         - --metrics-port=8083
         env:
+          - name: ARGOCD_WEBHOOK_MANIFEST_CACHE_WARM_DISABLED
+            value: "true"
           - name: ARGOCD_SERVER_NAME
             value: argocd-server
           - name: GRPC_ENABLE_TXT_SERVICE_CONFIG

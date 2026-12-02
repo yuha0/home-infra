@@ -2333,7 +2333,9 @@ server:
   extraArgs: []
 
   # -- Environment variables to pass to Argo CD server
-  env: []
+  env:
+  - name: ARGOCD_WEBHOOK_MANIFEST_CACHE_WARM_DISABLED
+    value: "true"
 
   # -- envFrom to pass to Argo CD server
   # @default -- `[]` (See [values.yaml])
