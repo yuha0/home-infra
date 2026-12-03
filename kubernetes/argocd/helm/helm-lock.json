@@ -5,7 +5,7 @@
   },
   "chart": {
     "name": "argo-cd",
-    "version": "10.20.2"
+    "version": "10.20.4"
   },
   "releaseName": "argocd",
   "valuesFile": "./values.yaml",
