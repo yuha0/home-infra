@@ -305,15 +305,6 @@ configs:
     #         cluster:
     #           name: some-cluster
     #           server: https://some-cluster
-    resource.customizations.ignoreDifferences.admissionregistration.k8s.io_MutatingWebhookConfiguration: |
-      jqPathExpressions:
-      - '.webhooks[]?.clientConfig.caBundle'
-    resource.customizations.ignoreDifferences.admissionregistration.k8s.io_ValidatingWebhookConfiguration: |
-      jqPathExpressions:
-      - '.webhooks[]?.clientConfig.caBundle'
-    resource.customizations.ignoreDifferences.apiextensions.k8s.io_CustomResourceDefinition: |
-      jqPathExpressions:
-      - '.spec.conversion.webhook.clientConfig.caBundle'
 
     ## Default configuration for ignoreResourceUpdates.
     ## The ignoreResourceUpdates list contains K8s resource's properties that are known to be frequently updated

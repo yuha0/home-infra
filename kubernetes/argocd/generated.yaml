@@ -201,15 +201,6 @@ data:
   application.instanceLabelKey: argocd.argoproj.io/instance
   application.sync.impersonation.enabled: "false"
   exec.enabled: "false"
-  resource.customizations.ignoreDifferences.admissionregistration.k8s.io_MutatingWebhookConfiguration: |
-    jqPathExpressions:
-    - '.webhooks[]?.clientConfig.caBundle'
-  resource.customizations.ignoreDifferences.admissionregistration.k8s.io_ValidatingWebhookConfiguration: |
-    jqPathExpressions:
-    - '.webhooks[]?.clientConfig.caBundle'
-  resource.customizations.ignoreDifferences.apiextensions.k8s.io_CustomResourceDefinition: |
-    jqPathExpressions:
-    - '.spec.conversion.webhook.clientConfig.caBundle'
   resource.customizations.ignoreResourceUpdates.ConfigMap: |
     jqPathExpressions:
       # Ignore the cluster-autoscaler status
@@ -35399,7 +35390,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
-        checksum/cm: f75e614b583c28744076a199ae75fffdd80872bde2601138a98f6e37673b07ca
+        checksum/cm: c306fa2bb3ed89d85ca54738feebf039b43565e06a89a793c97c2010c00563f7
       labels:
         app.kubernetes.io/component: repo-server
         app.kubernetes.io/instance: argocd
@@ -35868,7 +35859,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
-        checksum/cm: f75e614b583c28744076a199ae75fffdd80872bde2601138a98f6e37673b07ca
+        checksum/cm: c306fa2bb3ed89d85ca54738feebf039b43565e06a89a793c97c2010c00563f7
       labels:
         app.kubernetes.io/component: server
         app.kubernetes.io/instance: argocd
@@ -36479,7 +36470,7 @@ spec:
     metadata:
       annotations:
         checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
-        checksum/cm: f75e614b583c28744076a199ae75fffdd80872bde2601138a98f6e37673b07ca
+        checksum/cm: c306fa2bb3ed89d85ca54738feebf039b43565e06a89a793c97c2010c00563f7
       labels:
         app.kubernetes.io/component: application-controller
         app.kubernetes.io/instance: argocd
