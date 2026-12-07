@@ -9,4 +9,4 @@ resources:
 images:
 - name: scrypted
   newName: ghcr.io/koush/scrypted
-  newTag: "v0.147.0-noble-lite"
+  newTag: "v0.150.0-noble-lite"
