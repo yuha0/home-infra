@@ -33,4 +33,4 @@ images:
   newName: gcr.io/distroless/python3-debian13
 - name: httpd
   newName: docker.io/httpd
-  newTag: 2.4.65-alpine
+  newTag: 2.4.71-alpine
