@@ -19,7 +19,7 @@ spec:
       dataChecksums: true
   storage:
     storageClass: truenas-iscsi-general
-    size: 10Gi
+    size: 15Gi
   affinity:
     enablePodAntiAffinity: true
     topologyKey: kubernetes.io/hostname
