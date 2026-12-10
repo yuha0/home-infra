@@ -56,11 +56,10 @@ spec:
       - name: cache
         emptyDir:
           sizeLimit: 2Gi
-      # The art source. Every replica mounts it read-write because any of
-      # them can become leader; only the leader writes to it.
-      - name: art
+      # Browser uploads before they are saved; shared by every replica.
+      - name: staging
         persistentVolumeClaim:
-          claimName: art
+          claimName: staging
       containers:
       - name: vigo-core
         image: vigo-core
@@ -89,9 +88,13 @@ spec:
         - name: VIGO_CACHE_DIR
           value: /cache
         args:
-        # Repeat --source for more sources. The id becomes part of tags
-        # (source/<id>) and must stay stable.
-        - --source=file:///art?id=art
+        # Only browser uploads, which are always on. The "art" folder source is
+        # disabled: its artworks stay in the database but aren't listed. A
+        # disabled source never opens its folder, so /art isn't mounted. The
+        # Art Store source is on by default; turn it off too.
+        - --source=file:///art?id=art=false
+        - --source=art-store=false
+        - --staging-dir=/staging
         # Browsers reach vigo-core through envoy-gateway pods; trust their
         # X-Forwarded-For so sign-in rate limiting sees the real client.
         - --trusted-proxy=100.64.0.0/16
@@ -125,8 +128,8 @@ spec:
           readOnly: true
         - name: cache
           mountPath: /cache
-        - name: art
-          mountPath: /art
+        - name: staging
+          mountPath: /staging
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true

@@ -1,32 +1,30 @@
-# The art library on the TrueNAS SMB share. ReadWriteMany so every vigo-core replica can mount
-# it read-write; only the leader writes.
+# Browser uploads wait here between upload and Save. vigo empties it whenever a replica becomes
+# leader and drops files older than 7 days, so nothing here needs keeping. Staging requests are
+# served by the leader, but every replica mounts it because any can become leader.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: art
+  name: staging
 spec:
   storageClassName: truenas-smb-general
-  volumeName: pvc-21727066-48b3-42c4-b18c-fd8abdab4eeb
+  volumeName: pvc-ee96a2bc-9142-491f-b3d2-548a2dd4e0a9
   accessModes:
   - ReadWriteMany
   resources:
     requests:
-      storage: 50Gi
+      storage: 10Gi
 ---
-# The volume democratic-csi provisioned for the claim above, declared so two settings the
-# StorageClass cannot provide are kept in code:
-# - mountOptions: CIFS mounts as uid 0 / mode 0755 by default (fsGroup does not apply), which
-#   non-root vigo-core (65532) cannot write.
-# - Retain: deleting the claim or the namespace must not delete the art.
+# The volume democratic-csi provisioned for the claim above, declared for its mountOptions
+# (vigo-core, uid 65532, writes here). Scratch space, so Delete rather than Retain.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: pvc-21727066-48b3-42c4-b18c-fd8abdab4eeb
+  name: pvc-ee96a2bc-9142-491f-b3d2-548a2dd4e0a9
   annotations:
     pv.kubernetes.io/provisioned-by: truenas-smb-general
 spec:
   storageClassName: truenas-smb-general
-  persistentVolumeReclaimPolicy: Retain
+  persistentVolumeReclaimPolicy: Delete
   mountOptions:
   - uid=65532
   - gid=65532
@@ -35,17 +33,17 @@ spec:
   accessModes:
   - ReadWriteMany
   capacity:
-    storage: 50Gi
+    storage: 10Gi
   volumeMode: Filesystem
   claimRef:
     apiVersion: v1
     kind: PersistentVolumeClaim
-    name: art
+    name: staging
     namespace: vigo
   csi:
     driver: truenas-smb-general
     fsType: cifs
-    volumeHandle: pvc-21727066-48b3-42c4-b18c-fd8abdab4eeb
+    volumeHandle: pvc-ee96a2bc-9142-491f-b3d2-548a2dd4e0a9
     nodeStageSecretRef:
       name: creds-smb-general
       namespace: democratic-csi
@@ -53,5 +51,5 @@ spec:
       node_attach_driver: smb
       provisioner_driver: freenas-api-smb
       server: truenas.lab.yuha0.com
-      share: pvc-21727066-48b3-42c4-b18c-fd8abdab4eeb
-      storage.kubernetes.io/csiProvisionerIdentity: 1792967371182-992-truenas-smb-general
+      share: pvc-ee96a2bc-9142-491f-b3d2-548a2dd4e0a9
+      storage.kubernetes.io/csiProvisionerIdentity: 1795521963357-5995-truenas-smb-general
