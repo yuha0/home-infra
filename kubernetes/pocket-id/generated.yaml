@@ -95,10 +95,6 @@ spec:
                   fieldPath: status.podIP
             - name: ANALYTICS_DISABLED
               value: "true"
-            - name: EMAIL_API_KEY_EXPIRATION_ENABLED
-              value: "true"
-            - name: EMAIL_LOGIN_NOTIFICATION_ENABLED
-              value: "true"
             - name: EMAIL_VERIFICATION
               value: "optional"
             - name: FILE_BACKEND

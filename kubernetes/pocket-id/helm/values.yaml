@@ -14,8 +14,6 @@ env:
   TRUSTED_PLATFORM: CF-Connecting-IP
   SMTP_ENABLED: 'true'
   EMAIL_VERIFICATION: optional
-  EMAIL_LOGIN_NOTIFICATION_ENABLED: 'true'
-  EMAIL_API_KEY_EXPIRATION_ENABLED: 'true'
 
 # Environment variables with secret values, which the chart stores in a Secret
 # ENCRYPTION_KEY and DB_CONNECTION_STRING are required here, in existingSecret or in extraEnv, or as a file their *_FILE variable points to
