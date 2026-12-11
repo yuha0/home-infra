@@ -7,7 +7,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
 automountServiceAccountToken: true
@@ -20,7 +20,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
 data:
@@ -37,7 +37,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: admin
@@ -73,7 +73,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: filer
@@ -105,7 +105,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: filer
@@ -146,7 +146,7 @@ metadata:
   labels:
     app.kubernetes.io/name: seaweedfs
     app.kubernetes.io/component: master
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
   annotations:
@@ -181,7 +181,7 @@ metadata:
   labels:
     app.kubernetes.io/name: seaweedfs
     app.kubernetes.io/component: s3
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
 spec:
@@ -207,7 +207,7 @@ metadata:
     app.kubernetes.io/name: seaweedfs
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: volume
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
 spec:
   clusterIP: None
@@ -239,7 +239,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: worker
@@ -267,7 +267,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: worker
@@ -282,7 +282,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: seaweedfs
-        helm.sh/chart: seaweedfs-4.56.0
+        helm.sh/chart: seaweedfs-4.57.0
         app.kubernetes.io/instance: seaweedfs
         app.kubernetes.io/component: worker
       
@@ -304,7 +304,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: seaweedfs
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           env:
             - name: POD_IP
@@ -382,7 +382,7 @@ spec:
             failureThreshold: 3
             timeoutSeconds: 10
         - name: worker-lance
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           env:
             - name: POD_NAME
@@ -461,7 +461,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: admin
@@ -478,7 +478,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: seaweedfs
-        helm.sh/chart: seaweedfs-4.56.0
+        helm.sh/chart: seaweedfs-4.57.0
         app.kubernetes.io/instance: seaweedfs
         app.kubernetes.io/component: admin
       
@@ -500,7 +500,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: seaweedfs
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           env:
             - name: WEED_ADMIN_USER
@@ -607,7 +607,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: filer
@@ -624,7 +624,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: seaweedfs
-        helm.sh/chart: seaweedfs-4.56.0
+        helm.sh/chart: seaweedfs-4.57.0
         app.kubernetes.io/instance: seaweedfs
         app.kubernetes.io/component: filer
       annotations:
@@ -646,7 +646,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: seaweedfs
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           env:
             - name: POD_IP
@@ -776,7 +776,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: master
@@ -793,12 +793,12 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: seaweedfs
-        helm.sh/chart: seaweedfs-4.56.0
+        helm.sh/chart: seaweedfs-4.57.0
         app.kubernetes.io/instance: seaweedfs
         app.kubernetes.io/component: master
       
       annotations:
-        checksum/master-config: 2afdef1f8042c998033eae77999368cad374014b28186b955d9997bbb8b2b90c
+        checksum/master-config: c50cc9c3c32cc850c35510855d6b5d480aab6519b2926d6eec02d370e963ee2d
     spec:
       restartPolicy: Always
       affinity:
@@ -816,7 +816,7 @@ spec:
       serviceAccountName: "seaweedfs" # for deleting statefulset pods after migration
       containers:
         - name: seaweedfs
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           env:
             
@@ -932,7 +932,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/instance: seaweedfs
     app.kubernetes.io/component: volume
@@ -949,7 +949,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: seaweedfs
-        helm.sh/chart: seaweedfs-4.56.0
+        helm.sh/chart: seaweedfs-4.57.0
         app.kubernetes.io/instance: seaweedfs
         app.kubernetes.io/component: volume
       
@@ -974,7 +974,7 @@ spec:
       serviceAccountName: "seaweedfs" # for deleting statefulset pods after migration
       initContainers:
         - name: seaweedfs-vol-move-idx
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           command: [ '/bin/sh', '-c' ]
           args:
@@ -1002,7 +1002,7 @@ spec:
               mountPath: /data1
       containers:
         - name: seaweedfs
-          image: chrislusf/seaweedfs:4.56
+          image: chrislusf/seaweedfs:4.57
           imagePullPolicy: IfNotPresent
           env:
             - name: POD_NAME
@@ -1113,7 +1113,7 @@ metadata:
   namespace: "seaweedfs"
   labels:
     app.kubernetes.io/name: seaweedfs
-    helm.sh/chart: seaweedfs-4.56.0
+    helm.sh/chart: seaweedfs-4.57.0
     app.kubernetes.io/managed-by: "Helm"
     app.kubernetes.io/instance: "seaweedfs"
     app.kubernetes.io/component: bucket-hook
@@ -1127,7 +1127,7 @@ spec:
       name: "seaweedfs"
       labels:
         app.kubernetes.io/name: seaweedfs
-        helm.sh/chart: seaweedfs-4.56.0
+        helm.sh/chart: seaweedfs-4.57.0
         app.kubernetes.io/managed-by: "Helm"
         app.kubernetes.io/instance: "seaweedfs"
         app.kubernetes.io/component: bucket-hook
@@ -1136,7 +1136,7 @@ spec:
       
       containers:
       - name: post-install-job
-        image: chrislusf/seaweedfs:4.56
+        image: chrislusf/seaweedfs:4.57
         imagePullPolicy: IfNotPresent
         env:
           - name: POD_IP
