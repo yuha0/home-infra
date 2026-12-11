@@ -1,15 +1,107 @@
+- name: Create persistent directory
+  ansible.builtin.file:
+    path: "{{ truenas_exporter_dir }}"
+    state: directory
+    mode: '0755'
+    owner: root
+    group: root
+
 - name: Download netdata config
   ansible.builtin.get_url:
-    url: "https://raw.githubusercontent.com/Supporterino/truenas-graphite-to-prometheus/refs/tags/{{ netdata_conf_version }}/netdata.conf"
-    dest: /etc/netdata/netdata.conf
+    url: "https://raw.githubusercontent.com/Supporterino/truenas-graphite-to-prometheus/refs/tags/{{ truenas_exporter_version }}/netdata.conf"
+    dest: "{{ truenas_exporter_dir }}/netdata.conf"
+    force: true
     mode: '0644'
     owner: root
     group: root
-    backup: yes
   register: netdata_conf
 
-- name: Restart netdata
-  ansible.builtin.systemd_service:
-    name: netdata
-    state: restarted
-  when: netdata_conf is changed
+- name: Install netdata hook script
+  ansible.builtin.template:
+    src: netdata-hook.sh.j2
+    dest: "{{ truenas_exporter_dir }}/netdata-hook.sh"
+    mode: '0755'
+    owner: root
+    group: root
+  register: netdata_hook
+
+- name: Check netdata hook drop-in
+  ansible.builtin.stat:
+    path: /run/systemd/system/netdata.service.d/graphite-exporter.conf
+  register: netdata_dropin
+
+- name: Activate netdata hook
+  ansible.builtin.command: /bin/sh {{ truenas_exporter_dir }}/netdata-hook.sh
+  when: netdata_conf is changed or netdata_hook is changed or not netdata_dropin.stat.exists
+
+- name: Query init script
+  ansible.builtin.command:
+    argv: [midclt, call, initshutdownscript.query, "{{ [['comment', '=', init_script.comment]] | to_json }}"]
+  vars:
+    init_script: "{{ truenas_exporter_init_script }}"
+  register: init_script_query
+  changed_when: false
+  check_mode: false
+
+- name: Create or update init script
+  ansible.builtin.command:
+    argv: "{{ ['midclt', 'call', 'initshutdownscript.create', desired | to_json] if not current else ['midclt', 'call', 'initshutdownscript.update', current[0].id | string, desired | to_json] }}"
+  vars:
+    desired: "{{ truenas_exporter_init_script }}"
+    current: "{{ init_script_query.stdout | from_json }}"
+  when: not current or (current[0] | combine(desired, recursive=true)) != current[0]
+
+- name: Query app
+  ansible.builtin.command:
+    argv: [midclt, call, app.query, "{{ [['name', '=', truenas_exporter_app_name]] | to_json }}"]
+  register: app_query
+  changed_when: false
+  check_mode: false
+
+- name: Read app config
+  ansible.builtin.command:
+    argv: [midclt, call, app.config, "{{ truenas_exporter_app_name }}"]
+  register: app_config
+  changed_when: false
+  check_mode: false
+  when: app_query.stdout | from_json | length > 0
+
+- name: Create app
+  ansible.builtin.command:
+    argv:
+    - midclt
+    - call
+    - -j
+    - app.create
+    - "{{ {'app_name': truenas_exporter_app_name, 'catalog_app': 'ix-app', 'train': 'stable', 'values': truenas_exporter_app_values} | to_json }}"
+  when: app_query.stdout | from_json | length == 0
+
+- name: Update app
+  ansible.builtin.command:
+    argv:
+    - midclt
+    - call
+    - -j
+    - app.update
+    - "{{ truenas_exporter_app_name }}"
+    - "{{ {'values': truenas_exporter_app_values} | to_json }}"
+  vars:
+    current: "{{ app_config.stdout | from_json }}"
+  when:
+  - app_query.stdout | from_json | length > 0
+  - (current | combine(truenas_exporter_app_values, recursive=true)) != current
+
+- name: Query reporting exporter
+  ansible.builtin.command:
+    argv: [midclt, call, reporting.exporters.query, "{{ [['name', '=', truenas_exporter_reporting.name]] | to_json }}"]
+  register: reporting_query
+  changed_when: false
+  check_mode: false
+
+- name: Create or update reporting exporter
+  ansible.builtin.command:
+    argv: "{{ ['midclt', 'call', 'reporting.exporters.create', desired | to_json] if not current else ['midclt', 'call', 'reporting.exporters.update', current[0].id | string, desired | to_json] }}"
+  vars:
+    desired: "{{ truenas_exporter_reporting }}"
+    current: "{{ reporting_query.stdout | from_json }}"
+  when: not current or (current[0] | combine(desired, recursive=true)) != current[0]

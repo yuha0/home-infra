@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/systemd/system/netdata.service.d
+cat > /run/systemd/system/netdata.service.d/graphite-exporter.conf <<CONF
+[Service]
+ExecStartPre=+/usr/bin/install -m 0644 -o root -g root {{ truenas_exporter_dir }}/netdata.conf /etc/netdata/netdata.conf
+CONF
+systemctl daemon-reload
+systemctl try-restart netdata

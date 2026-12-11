@@ -1,0 +1,40 @@
+truenas_exporter_app_name: graphite-exporter
+
+truenas_exporter_app_values:
+  image:
+    repository: ghcr.io/supporterino/truenas-graphite-to-prometheus
+    tag: "{{ truenas_exporter_version }}"
+    pull_policy: missing
+  ports:
+  - bind_mode: published
+    container_port: 9108
+    host_ips: []
+    port_number: 9108
+    protocol: tcp
+  - bind_mode: published
+    container_port: 9109
+    host_ips: []
+    port_number: 9109
+    protocol: tcp
+
+truenas_exporter_init_script:
+  type: COMMAND
+  command: "/bin/sh {{ truenas_exporter_dir }}/netdata-hook.sh"
+  when: POSTINIT
+  enabled: true
+  timeout: 30
+  comment: graphite-exporter netdata.conf hook
+
+truenas_exporter_reporting:
+  name: netdata
+  enabled: true
+  attributes:
+    exporter_type: GRAPHITE
+    destination_ip: localhost
+    destination_port: 9109
+    prefix: truenas
+    namespace: system
+    update_every: 15
+    buffer_on_failures: 10
+    send_names_instead_of_ids: false
+    matching_charts: "*"
