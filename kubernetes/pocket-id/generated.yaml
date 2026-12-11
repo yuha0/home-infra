@@ -1,0 +1,183 @@
+---
+# Source: pocket-id/templates/poddisruptionbudget.yaml
+# Keeps a node drain from stopping more than one replica at a time
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pocket-id
+  labels:
+    helm.sh/chart: pocket-id-3.0.0
+    app.kubernetes.io/name: pocket-id
+    app.kubernetes.io/instance: pocket-id
+    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pocket-id
+      app.kubernetes.io/instance: pocket-id
+---
+# Source: pocket-id/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: pocket-id
+  labels:
+    helm.sh/chart: pocket-id-3.0.0
+    app.kubernetes.io/name: pocket-id
+    app.kubernetes.io/instance: pocket-id
+    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 1411
+      targetPort: http
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: pocket-id
+    app.kubernetes.io/instance: pocket-id
+---
+# Source: pocket-id/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pocket-id
+  labels:
+    helm.sh/chart: pocket-id-3.0.0
+    app.kubernetes.io/name: pocket-id
+    app.kubernetes.io/instance: pocket-id
+    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pocket-id
+      app.kubernetes.io/instance: pocket-id
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pocket-id
+        app.kubernetes.io/instance: pocket-id
+    spec:
+      # Pocket ID never talks to the Kubernetes API
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 65532
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pocket-id
+          image: "ghcr.io/pocket-id/pocket-id:v3.0.0"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          env:
+            - name: APP_URL
+              value: "https://oidc.yuha0.com"
+            # High-availability mode lets several replicas run at once, also while a rolling update replaces a single one
+            - name: HA_ENABLED
+              value: "true"
+            # The other replicas reach this one at the IP of its pod
+            - name: CLUSTER_ADDRESS
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: ANALYTICS_DISABLED
+              value: "true"
+            - name: EMAIL_API_KEY_EXPIRATION_ENABLED
+              value: "true"
+            - name: EMAIL_LOGIN_NOTIFICATION_ENABLED
+              value: "true"
+            - name: EMAIL_VERIFICATION
+              value: "optional"
+            - name: FILE_BACKEND
+              value: "database"
+            - name: SESSION_DURATION
+              value: "1440"
+            - name: SMTP_ENABLED
+              value: "true"
+            - name: TRUSTED_PLATFORM
+              value: "CF-Connecting-IP"
+            - name: TRUST_PROXY
+              value: "true"
+            - name: UI_CONFIG_DISABLED
+              value: "true"
+            - name: DB_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  key: uri
+                  name: db-app
+            - name: ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: key
+                  name: encryption
+          envFrom:
+            - secretRef:
+                name: smtp
+          ports:
+            - name: http
+              containerPort: 1411
+              protocol: TCP
+            - name: cluster
+              containerPort: 1414
+              protocol: UDP
+          # Pocket ID answers /livez as soon as the process runs, also during a long database migration
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+          # Pocket ID answers /healthz once it serves requests and fails it while it shuts down
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            # A new pod receives requests soon after it started, which keeps rolling updates short
+            periodSeconds: 2
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: cache
+              mountPath: /app/cache
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        # Only FILE_BACKEND=shared-filesystem keeps files on disk, on a volume every replica mounts
+        - name: data
+          emptyDir: {}
+        # The cache holds files Pocket ID can download or render again, so each pod keeps its own
+        - name: cache
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: geoip-src
+          persistentVolumeClaim:
+            claimName: geoip
+            readOnly: true
+      topologySpreadConstraints:
+        # Prefers a node without a replica, so a failing node doesn't stop all of them
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: pocket-id
+              app.kubernetes.io/instance: pocket-id

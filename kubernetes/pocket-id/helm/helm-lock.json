@@ -1,0 +1,15 @@
+{
+  "repo": {
+    "name": "pocket-id",
+    "url": "oci://ghcr.io/pocket-id/charts"
+  },
+  "chart": {
+    "name": "pocket-id",
+    "version": "3.0.0"
+  },
+  "releaseName": "pocket-id",
+  "valuesFile": "./values.yaml",
+  "extraTemplateArgs": [
+    "-n=pocket-id"
+  ]
+}

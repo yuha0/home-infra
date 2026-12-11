@@ -10,8 +10,35 @@ resources:
 - namespace.yaml
 - db
 - app
+- generated.yaml
 
-images:
-- name: pocket-id
-  newName: ghcr.io/pocket-id/pocket-id
-  newTag: v2.19.3
+patches:
+- target:
+    group: apps
+    kind: Deployment
+    name: pocket-id
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: pocket-id
+    spec:
+      template:
+        spec:
+          initContainers:
+          - name: copy-geoip
+            image: ghcr.io/pocket-id/pocket-id:v3.0.0-debian
+            imagePullPolicy: IfNotPresent
+            command: ["/bin/sh", "-c", "cp /geoip-src/GeoLite2-City.mmdb /app/cache/GeoLite2-City.mmdb || true"]
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+              readOnlyRootFilesystem: true
+            volumeMounts:
+            - name: geoip-src
+              mountPath: /geoip-src
+              readOnly: true
+            - name: cache
+              mountPath: /app/cache
