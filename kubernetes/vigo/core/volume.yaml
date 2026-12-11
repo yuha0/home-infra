@@ -1,6 +1,7 @@
-# Browser uploads wait here between upload and Save. vigo empties it whenever a replica becomes
-# leader and drops files older than 7 days, so nothing here needs keeping. Staging requests are
-# served by the leader, but every replica mounts it because any can become leader.
+# Browser uploads wait here between upload and Save. vigo drops files older than 7 days, and when
+# the volume is full the oldest photos staged more than an hour ago, so nothing here needs keeping.
+# Staging requests are served by the leader, but every replica mounts it because any can become
+# leader.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
