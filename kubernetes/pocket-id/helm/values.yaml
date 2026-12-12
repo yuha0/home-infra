@@ -9,7 +9,7 @@ env:
   # Where the uploaded files are kept, which every replica must reach: database, s3 or shared-filesystem
   FILE_BACKEND: database
   ANALYTICS_DISABLED: 'true'
-  UI_CONFIG_DISABLED: 'true'
+  UI_CONFIG_DISABLED: 'false'
   SESSION_DURATION: '1440'
   TRUSTED_PLATFORM: CF-Connecting-IP
   SMTP_ENABLED: 'true'

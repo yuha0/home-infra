@@ -108,7 +108,7 @@ spec:
             - name: TRUST_PROXY
               value: "true"
             - name: UI_CONFIG_DISABLED
-              value: "true"
+              value: "false"
             - name: DB_CONNECTION_STRING
               valueFrom:
                 secretKeyRef:
