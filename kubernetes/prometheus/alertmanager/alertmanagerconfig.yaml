@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: main
+spec:
+  route:
+    receiver: pushover
+    groupBy:
+    - alertname
+    - severity
+    groupWait: 30s
+    groupInterval: 5m
+    repeatInterval: 4h
+  receivers:
+  - name: pushover
+    pushoverConfigs:
+    - token:
+        name: pushover
+        key: token
+      userKey:
+        name: pushover
+        key: user-key
+      sendResolved: true
+      priority: '{{ if eq .Status "firing" }}{{ if eq .CommonLabels.severity "critical" }}1{{ else }}0{{ end }}{{ else }}-1{{ end }}'

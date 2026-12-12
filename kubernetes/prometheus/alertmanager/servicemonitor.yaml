@@ -1,0 +1,10 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: alertmanager
+spec:
+  endpoints:
+  - port: web
+  selector:
+    matchLabels:
+      operated-alertmanager: "true"

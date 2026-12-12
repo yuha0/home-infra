@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Alertmanager
+metadata:
+  name: main
+spec:
+  version: v0.35.1
+  replicas: 2
+  externalUrl: https://alertmanager.yuha0.com
+  alertmanagerConfiguration:
+    name: main
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: alertmanager
+            alertmanager: main
+        topologyKey: kubernetes.io/hostname
+  resources:
+    limits:
+      cpu: 100m
+      memory: 128Mi
+    requests:
+      cpu: 20m
+      memory: 64Mi
+  securityContext:
+    fsGroup: 65534
+    runAsGroup: 65534
+    runAsNonRoot: true
+    runAsUser: 65534

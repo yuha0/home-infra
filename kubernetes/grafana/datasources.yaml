@@ -18,3 +18,15 @@ datasources:
   version: 1
   isDefault: false
   editable: false
+- name: alertmanager
+  type: alertmanager
+  uid: alertmanager
+  access: proxy
+  orgId: 1
+  url: http://alertmanager-operated.monitoring:9093
+  version: 1
+  isDefault: false
+  editable: false
+  jsonData:
+    implementation: prometheus
+    handleGrafanaManagedAlerts: false

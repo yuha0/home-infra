@@ -1,0 +1,10 @@
+namespace: monitoring
+resources:
+- alertmanager.yaml
+- alertmanagerconfig.yaml
+- servicemonitor.yaml
+- sealed-pushover.yaml
+- networkpolicy.yaml
+- httproute.yaml
+- securitypolicy.yaml
+- sealed-oidc.yaml

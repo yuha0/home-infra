@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: alertmanager-oidc
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: alertmanager
+  oidc:
+    provider:
+      issuer: https://oidc.yuha0.com
+    clientIDRef:
+      name: oidc-pocket-id-alertmanager
+    clientSecret:
+      name: oidc-pocket-id-alertmanager
+    logoutPath: /oauth2/logout
