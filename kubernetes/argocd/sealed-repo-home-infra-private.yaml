@@ -1,0 +1,17 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: repo-home-infra-private
+  namespace: argocd
+spec:
+  encryptedData:
+    sshPrivateKey: AgB46G1jzq5SPGwxm7Xjc7/D/Fv6p/Z5awW0SX+GCCTUfynpiIApu1r4YD53Zs1M9gnIdKDR/69mi26zhQmiuNBZ6/tYOCh61Uj2Gs/PnY5DAMe8UKzD4UEgbR0KSRuDsd//r5wwBJB5wdyemyDq5tjdE2WQCCPEQ5O8pEX11kOuW85wDhYlQuG2sWjdF5Gpba6jnRWBMODHFIjB++F77LsyIbKTrPqdleIWvrCE84Rmzgi18ZOsm8ZE4ZzCdDNXDaZoTgIuNE5Y3JeWgCiU8+xevt5FAdbzuOS+eb3xGAE7nlePx8NQTgYhU2AHnhXBabeKVozsd8+FuPiz+I0TssZc2IU6LCu5PF49BrTUANnL/YzDWag83knX7WGCcV2BTo7XZ4UsIx3fHiIkTe2vFUEA9h2KpI5biHnT2KlFc5qxhpmAvVGdeg8HLIYZ2DLTTFze9lJdMsaI3VNVYxUNYQxkdUKXKerxwyVLaoYTVLz8OUe/5LGTTguVOobgI41u5+SoYCepSI7J1uO0LSXJCbOPCQ42eRmAsF1Ylz9yWRUWNKxa+t6Pb6qi6hz2tDtEH1BQEodw8tBSROm9LQvI7I5tAAQ/8sj1rQJXOjDTbK2uawr6c5g05CcDoDeD08w1gaEvuLcmL3PlpRrx3t9HfCHk3TUUtJaEbpvKXvxlykfaY+2oPAZSbfCUeWNcyMzF/UzaUJVF1kWqL8zypDZeIKuQDSEGTL6c0RxojsG2pGOAFfdwoeRRL+tcnyVhZwB8sxt8AcE1UwGFklAYajVMgu0CW89/wCHCtgI3ON8rJ3V7Oezc+J/wKLIeFSFr0KDHIA+fqyRrjZ6VPvgCGSZBnoycgPA9/hC3X3s0zQNbUf3L6qFYtL9TBOkE+9OrtjIdHlUCJv2EgTZKJ413ZhrPmYETRE5GtkL7WNPUiT88aukO5ETDuZxuq2VqE3E5TWqkulYBBYKVnBYk8qLa6HG7QIqQ6cg1QmuwmkeObE3SODUoovHYltd84oIKKq1AyCCnYugNLLoauAyj8sgHvvTpoQxAJTGAzsgfTNEEgId2o5K20ahJsMpYdNtAWxl3Th3VJ4O3xGXjwN5JWRQ+YzFARbi3BSLxJasmLXKv4y2Vtk/QBCIc0FHUUI9okHKb+gy+LYo2eE2U+xim1G4+xZCou0OZ5l6LLzk0dDkctWvhOUXFciKUjVQb8ppAbsxYvL2BdTavZkxhF7LtDhXd0b5pJ6c=
+  template:
+    data:
+      type: git
+      url: git@github.com:yuha0/home-infra-private.git
+    metadata:
+      labels:
+        argocd.argoproj.io/secret-type: repository
+      name: repo-home-infra-private
+      namespace: argocd

@@ -12,6 +12,7 @@ resources:
 - envoy-gateway.yaml
 - external-dns.yaml
 - grafana.yaml
+- home-infra-private.yaml
 - homebridge.yaml
 - hubble.yaml
 - invidious.yaml
@@ -84,3 +85,23 @@ patches:
           allowEmpty: true
           prune: true
           selfHeal: true
+- target:
+    group: argoproj.io
+    kind: AppProject
+    name: home-infra-private
+  patch: |-
+    - op: replace
+      path: /spec/sourceRepos
+      value:
+      - "git@github.com:yuha0/home-infra-private.git"
+    - op: replace
+      path: /spec/sourceIntegrity/git/policies/0/repos/0/url
+      value: "git@github.com:yuha0/home-infra-private.git"
+- target:
+    group: argoproj.io
+    kind: Application
+    name: home-infra-private
+  patch: |-
+    - op: replace
+      path: /spec/source/repoURL
+      value: "git@github.com:yuha0/home-infra-private.git"

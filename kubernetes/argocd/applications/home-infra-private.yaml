@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: home-infra-private
+spec:
+  destinations:
+  - namespace: "argocd-private"
+    server: https://kubernetes.default.svc
+  - namespace: "argocd"
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+  - group: ''
+    kind: Namespace
+  namespaceResourceWhitelist:
+  - group: argoproj.io
+    kind: Application
+  - group: argoproj.io
+    kind: AppProject
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: home-infra-private
+spec:
+  project: home-infra-private
+  source:
+    path: argocd-private
+  destination:
+    namespace: argocd-private

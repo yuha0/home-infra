@@ -457,6 +457,7 @@ configs:
     controller.status.processors: 1
     controller.operation.processors: 1
     reposerver.enable.git.submodule: "false"
+    application.namespaces: argocd-private
 
   # Argo CD RBAC policy configuration
   ## Ref: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/rbac.md

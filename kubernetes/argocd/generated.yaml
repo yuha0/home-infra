@@ -318,6 +318,7 @@ metadata:
     app.kubernetes.io/part-of: argocd
     app.kubernetes.io/version: "v3.6.6"
 data:
+  application.namespaces: argocd-private
   applicationsetcontroller.enable.leader.election: "false"
   applicationsetcontroller.log.format: text
   applicationsetcontroller.log.level: info
@@ -34492,6 +34493,15 @@ rules:
       - update
       - watch
   - apiGroups:
+      - "argoproj.io"
+    resources:
+      - "applications"
+    verbs:
+      - create
+      - delete
+      - update
+      - patch
+  - apiGroups:
       - batch
     resources:
       
@@ -35047,7 +35057,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
+        checksum/cmd-params: 6f40c99f85843de8d609e177113cc06241938415d56e2c3894393520b8de2d5c
       labels:
         app.kubernetes.io/component: applicationset-controller
         app.kubernetes.io/instance: argocd
@@ -35389,7 +35399,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
+        checksum/cmd-params: 6f40c99f85843de8d609e177113cc06241938415d56e2c3894393520b8de2d5c
         checksum/cm: c306fa2bb3ed89d85ca54738feebf039b43565e06a89a793c97c2010c00563f7
       labels:
         app.kubernetes.io/component: repo-server
@@ -35858,7 +35868,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
+        checksum/cmd-params: 6f40c99f85843de8d609e177113cc06241938415d56e2c3894393520b8de2d5c
         checksum/cm: c306fa2bb3ed89d85ca54738feebf039b43565e06a89a793c97c2010c00563f7
       labels:
         app.kubernetes.io/component: server
@@ -36469,7 +36479,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cmd-params: 0f0fbffa46397223aa7bf65e4d75edd19e6cd868f6ac7fd6695ea82e683e8ac0
+        checksum/cmd-params: 6f40c99f85843de8d609e177113cc06241938415d56e2c3894393520b8de2d5c
         checksum/cm: c306fa2bb3ed89d85ca54738feebf039b43565e06a89a793c97c2010c00563f7
       labels:
         app.kubernetes.io/component: application-controller

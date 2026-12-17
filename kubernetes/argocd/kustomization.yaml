@@ -2,5 +2,6 @@ namespace: argocd
 resources:
 - namespace.yaml
 - sealed-argocd-secret.yaml
+- sealed-repo-home-infra-private.yaml
 - generated.yaml
 - applications
