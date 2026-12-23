@@ -1945,14 +1945,14 @@ worker:
 
   # Custom command line arguments to add to the worker command
   # Example: ["-customFlag", "value", "-anotherFlag"]
-  extraArgs: ["-id=${POD_NAME}"]
+  extraArgs: []
 
   # Storage configuration for working directory
   # Note: Workers use Deployment, so use "emptyDir", "hostPath", or "existingClaim"
   # Do NOT use "persistentVolumeClaim" - use "existingClaim" with pre-provisioned PVC instead
   data:
-    type: "existingClaim"  # Options: "hostPath", "emptyDir", "existingClaim"
-    claimName: "seaweedfs-worker-data"  # For existingClaim type
+    type: ""  # Options: "hostPath", "emptyDir", "existingClaim"
+    claimName: ""  # For existingClaim type
 
   logs:
     type: ""  # Options: "hostPath", "emptyDir", "existingClaim"
@@ -1962,8 +1962,20 @@ worker:
   # Additional resources
   sidecars: []
   initContainers: ""
-  extraVolumes: ""
-  extraVolumeMounts: ""
+  extraVolumes: |
+    - name: worker-data
+      ephemeral:
+        volumeClaimTemplate:
+          spec:
+            storageClassName: truenas-iscsi-general
+            accessModes:
+            - ReadWriteOnce
+            resources:
+              requests:
+                storage: 80Gi
+  extraVolumeMounts: |
+    - name: worker-data
+      mountPath: /tmp/seaweedfs-worker
   podLabels: {}
   podAnnotations: {}
   annotations: {}

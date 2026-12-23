@@ -10,7 +10,6 @@ resources:
 - db
 - sealed-seaweedfs-admin.yaml
 - sealed-s3-config.yaml
-- worker-data.yaml
 - generated.yaml
 - httproutes.yaml
 - sealed-oidc.yaml

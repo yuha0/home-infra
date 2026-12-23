@@ -346,13 +346,11 @@ spec:
               -maxDetect=1 \
               -maxExecute=4 \
               -workingDir=/tmp/seaweedfs-worker \
-              -metricsPort=9327 \
-              -id=${POD_NAME}
+              -metricsPort=9327
           volumeMounts:
             
             - name: worker-data
               mountPath: /tmp/seaweedfs-worker
-            
           ports:
             - containerPort: 9327
               name: metrics
@@ -450,8 +448,15 @@ spec:
       volumes:
         
         - name: worker-data
-          persistentVolumeClaim:
-            claimName: seaweedfs-worker-data
+          ephemeral:
+            volumeClaimTemplate:
+              spec:
+                storageClassName: truenas-iscsi-general
+                accessModes:
+                - ReadWriteOnce
+                resources:
+                  requests:
+                    storage: 80Gi
 ---
 # Source: seaweedfs/templates/admin/admin-statefulset.yaml
 apiVersion: apps/v1
