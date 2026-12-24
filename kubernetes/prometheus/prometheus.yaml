@@ -43,4 +43,4 @@ spec:
       key: thanos.yaml
       name: thanos-objstore-config
     version: v0.42.5
-  version: v3.16.0
+  version: v3.17.0
