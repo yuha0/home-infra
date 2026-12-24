@@ -5,7 +5,7 @@
   },
   "chart": {
     "name": "cert-manager",
-    "version": "v1.21.4"
+    "version": "v1.22.0"
   },
   "releaseName": "cert-manager",
   "valuesFile": "./values.yaml",
