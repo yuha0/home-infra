@@ -6,10 +6,10 @@ kind: PodDisruptionBudget
 metadata:
   name: pocket-id
   labels:
-    helm.sh/chart: pocket-id-3.0.0
+    helm.sh/chart: pocket-id-3.3.0
     app.kubernetes.io/name: pocket-id
     app.kubernetes.io/instance: pocket-id
-    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/version: "3.3.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   maxUnavailable: 1
@@ -24,10 +24,10 @@ kind: Service
 metadata:
   name: pocket-id
   labels:
-    helm.sh/chart: pocket-id-3.0.0
+    helm.sh/chart: pocket-id-3.3.0
     app.kubernetes.io/name: pocket-id
     app.kubernetes.io/instance: pocket-id
-    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/version: "3.3.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -46,10 +46,10 @@ kind: Deployment
 metadata:
   name: pocket-id
   labels:
-    helm.sh/chart: pocket-id-3.0.0
+    helm.sh/chart: pocket-id-3.3.0
     app.kubernetes.io/name: pocket-id
     app.kubernetes.io/instance: pocket-id
-    app.kubernetes.io/version: "3.0.0"
+    app.kubernetes.io/version: "3.3.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 2
@@ -74,7 +74,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: pocket-id
-          image: "ghcr.io/pocket-id/pocket-id:v3.0.0"
+          image: "ghcr.io/pocket-id/pocket-id:v3.3.0"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false

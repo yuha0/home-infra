@@ -27,7 +27,7 @@ patches:
         spec:
           initContainers:
           - name: copy-geoip
-            image: ghcr.io/pocket-id/pocket-id:v3.0.0-debian
+            image: ghcr.io/pocket-id/pocket-id:v3.3.0-debian
             imagePullPolicy: IfNotPresent
             command: ["/bin/sh", "-c", "cp /geoip-src/GeoLite2-City.mmdb /app/cache/GeoLite2-City.mmdb || true"]
             securityContext:
