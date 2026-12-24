@@ -22,7 +22,7 @@ configMapGenerator:
 images:
 - name: matterjs-server
   newName: ghcr.io/matter-js/matterjs-server
-  newTag: 1.6.1
+  newTag: 1.6.2
 - name: vector
   newName: docker.io/timberio/vector
   newTag: 0.64.0-distroless-libc
