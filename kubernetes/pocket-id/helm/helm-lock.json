@@ -5,7 +5,7 @@
   },
   "chart": {
     "name": "pocket-id",
-    "version": "3.3.0"
+    "version": "3.4.0"
   },
   "releaseName": "pocket-id",
   "valuesFile": "./values.yaml",
