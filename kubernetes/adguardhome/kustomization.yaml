@@ -1,6 +1,8 @@
 namespace: adguardhome
-commonLabels:
-  app.kubernetes.io/name: adguardhome
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: adguardhome
 resources:
 - namespace.yaml
 - adguardhome

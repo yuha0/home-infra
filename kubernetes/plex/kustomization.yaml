@@ -1,7 +1,9 @@
 namespace: plex
-commonLabels:
-  app.kubernetes.io/name: plex
-  app.kubernetes.io/instance: plex
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: plex
+    app.kubernetes.io/instance: plex
 resources:
 - namespace.yaml
 - volumes.yaml

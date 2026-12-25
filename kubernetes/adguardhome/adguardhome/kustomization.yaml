@@ -1,5 +1,7 @@
-commonLabels:
-  app.kubernetes.io/component: adguardhome
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/component: adguardhome
 resources:
 - sealed-config.yaml
 - servicemonitor.yaml

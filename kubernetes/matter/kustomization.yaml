@@ -1,6 +1,8 @@
 namespace: matter
-commonLabels:
-  app.kubernetes.io/name: matter
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: matter
 resources:
 - namespace.yaml
 - volume.yaml

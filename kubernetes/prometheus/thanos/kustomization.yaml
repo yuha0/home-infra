@@ -1,6 +1,8 @@
 namespace: monitoring
-commonLabels:
-  app.kubernetes.io/name: thanos
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: thanos
 resources:
 - httproute.yaml
 - sealed-oidc.yaml

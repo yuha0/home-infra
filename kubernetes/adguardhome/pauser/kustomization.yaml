@@ -3,8 +3,10 @@ resources:
 - service.yaml
 - httproute.yaml
 - networkpolicies.yaml
-commonLabels:
-  app.kubernetes.io/component: pauser
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/component: pauser
 configMapGenerator:
 - name: pauser-scripts
   files:

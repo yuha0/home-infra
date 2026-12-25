@@ -1,5 +1,7 @@
-commonLabels:
-  app.kubernetes.io/instance: internal
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/instance: internal
 nameSuffix: -internal
 resources:
 - ../base

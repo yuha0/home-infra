@@ -1,6 +1,8 @@
 namespace: kube-system
-commonLabels:
-  k8s-app: hubble-ui
+labels:
+- includeSelectors: true
+  pairs:
+    k8s-app: hubble-ui
 resources:
 - httproute.yaml
 - sealed-oidc.yaml

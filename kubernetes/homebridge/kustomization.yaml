@@ -1,6 +1,8 @@
 namespace: homebridge
-commonLabels:
-  app.kubernetes.io/name: homebridge
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: homebridge
 resources:
 - namespace.yaml
 - volume.yaml
