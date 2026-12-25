@@ -28,7 +28,7 @@ resources:
 images:
 - name: karakeep-chrome
   newName: ghcr.io/karakeep-app/karakeep-chrome
-  newTag: 158.0.8127.88-r2
+  newTag: 159.0.8154.112-r1
 - name: meilisearch
   newName: docker.io/getmeili/meilisearch
   newTag: v1.60.2
