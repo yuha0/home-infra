@@ -31,7 +31,7 @@ images:
   newTag: 158.0.8127.88-r2
 - name: meilisearch
   newName: docker.io/getmeili/meilisearch
-  newTag: v1.57.0
+  newTag: v1.60.2
 - name: karakeep
   newName: ghcr.io/karakeep-app/karakeep
   newTag: 0.36.0
